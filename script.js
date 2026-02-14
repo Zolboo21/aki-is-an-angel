@@ -61,7 +61,7 @@ noButton.addEventListener("click", () => {
     boomSound.play();
 
     // Show The Rock GIF
-    mediaContainer.innerHTML = '<img src="public/images/the-rock.gif" alt="The Rock" style="width: 100%; max-width: 300px; border-radius: 10px;">';
+    mediaContainer.innerHTML = '<img src="/images/the-rock.gif" alt="The Rock" style="width: 100%; max-width: 300px; border-radius: 10px;">';
     mediaContainer.classList.remove("hidden");
     mediaContainer.style.top = "20%"; // Move GIF slightly lower (was 10%)
 
@@ -91,7 +91,7 @@ yesButton.addEventListener("click", () => {
 
     // Show AI Baby GIF
     mediaContainer.innerHTML = `
-        <img src="public/images/ai-baby.gif" alt="AI Baby" style="width: 100%; max-width: 800px; border-radius: 10px;">
+        <img src="/images/ai-baby.gif" alt="AI Baby" style="width: 100%; max-width: 800px; border-radius: 10px;">
         <div style="
             color: white; 
             margin-top: 20px; 
@@ -155,7 +155,7 @@ function drawText() {
     if (frameNumber > 500 && frameNumber < 750) {
         mediaContainer.classList.remove("hidden");
         if (mediaContainer.innerHTML === '') {
-            mediaContainer.innerHTML = '<img src="public/images/hoo-lee-sheet.gif" alt="Wow" style="width: 100%; max-width: 300px; border-radius: 10px;">';
+            mediaContainer.innerHTML = '<img src="/images/hoo-lee-sheet.gif" alt="Wow" style="width: 100%; max-width: 300px; border-radius: 10px;">';
             mediaContainer.style.position = "absolute";
             mediaContainer.style.top = "20%";
             mediaContainer.style.left = "50%";
@@ -201,18 +201,18 @@ function drawText() {
     if (frameNumber > 1500 && frameNumber < 1750) {
         context.fillStyle = `rgba(45, 45, 255, ${opacity})`;
         if (window.innerWidth < 1000) {
-            drawTextWithLineBreaks(["хамгийн гоё нь хайраа гоё үгээр биш,", "яг үйлдлээрээ мэдрүүлдэг."], canvas.width / 2, canvas.height / 2, fontSize, lineHeight);
+            drawTextWithLineBreaks(["хамгийн гоё нь хайраа ", "яг үйлдлээрээ мэдрүүлдэг."], canvas.width / 2, canvas.height / 2, fontSize, lineHeight);
         } else {
-            context.fillText("хамгийн гоё нь хайраа гоё үгээр биш, яг үйлдлээрээ мэдрүүлдэг.", canvas.width / 2, canvas.height / 2);
+            context.fillText("хамгийн гоё нь хайраа яг үйлдлээрээ мэдрүүлдэг.", canvas.width / 2, canvas.height / 2);
         }
         opacity = opacity + 0.01;
     }
     if (frameNumber >= 1750 && frameNumber < 2000) {
         context.fillStyle = `rgba(45, 45, 255, ${opacity})`;
         if (window.innerWidth < 1000) {
-            drawTextWithLineBreaks(["хамгийн гоё нь хайраа гоё үгээр биш,", "яг үйлдлээрээ мэдрүүлдэг."], canvas.width / 2, canvas.height / 2, fontSize, lineHeight);
+            drawTextWithLineBreaks(["хамгийн гоё нь хайраа", "яг үйлдлээрээ мэдрүүлдэг."], canvas.width / 2, canvas.height / 2, fontSize, lineHeight);
         } else {
-            context.fillText("хамгийн гоё нь хайраа гоё үгээр биш, яг үйлдлээрээ мэдрүүлдэг.", canvas.width / 2, canvas.height / 2);
+            context.fillText("хамгийн гоё нь хайраа яг үйлдлээрээ мэдрүүлдэг.", canvas.width / 2, canvas.height / 2);
         }
         opacity = opacity - 0.01;
     }
@@ -285,18 +285,18 @@ function drawText() {
     if (frameNumber > 3500 && frameNumber < 3750) {
         context.fillStyle = `rgba(45, 45, 255, ${opacity})`;
         if (window.innerWidth < 1000) {
-            drawTextWithLineBreaks(["гэхдээ миний зүрх чинь чамтай.", "Боракайг хамт үзнэ. Дараа нь Франц ч явна."], canvas.width / 2, canvas.height / 2, fontSize, lineHeight);
+            drawTextWithLineBreaks(["гэхдээ миний зүрх чамтай.", "Боракайг хамт үзнэ. Дараа нь Франц ч явна."], canvas.width / 2, canvas.height / 2, fontSize, lineHeight);
         } else {
-            context.fillText("гэхдээ миний зүрх чинь чамтай. Боракайг хамт үзнэ. Дараа нь Франц ч явна.", canvas.width / 2, canvas.height / 2);
+            context.fillText("гэхдээ миний зүрх чамтай. Боракайг хамт үзнэ. Дараа нь Франц ч явна.", canvas.width / 2, canvas.height / 2);
         }
         opacity = opacity + 0.01;
     }
     if (frameNumber >= 3750 && frameNumber < 4000) {
         context.fillStyle = `rgba(45, 45, 255, ${opacity})`;
         if (window.innerWidth < 1000) {
-            drawTextWithLineBreaks(["гэхдээ миний зүрх чинь чамтай.", "Боракайг хамт үзнэ. Дараа нь Франц ч явна."], canvas.width / 2, canvas.height / 2, fontSize, lineHeight);
+            drawTextWithLineBreaks(["гэхдээ миний зүрх чамтай.", "Боракайг хамт үзнэ. Дараа нь Франц ч явна."], canvas.width / 2, canvas.height / 2, fontSize, lineHeight);
         } else {
-            context.fillText("гэхдээ миний зүрх чинь чамтай. Боракайг хамт үзнэ. Дараа нь Франц ч явна.", canvas.width / 2, canvas.height / 2);
+            context.fillText("гэхдээ миний зүрх чамтай. Боракайг хамт үзнэ. Дараа нь Франц ч явна.", canvas.width / 2, canvas.height / 2);
         }
         opacity = opacity - 0.01;
     }
@@ -366,3 +366,4 @@ window.addEventListener("resize", function () {
 });
 
 window.requestAnimationFrame(draw);
+
