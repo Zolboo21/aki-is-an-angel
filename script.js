@@ -61,7 +61,7 @@ noButton.addEventListener("click", () => {
     boomSound.play();
 
     // Show The Rock GIF
-    mediaContainer.innerHTML = '<img src="/images/the-rock.gif" alt="The Rock" style="width: 100%; max-width: 300px; border-radius: 10px;">';
+    mediaContainer.innerHTML = '<img src="assets/images/the-rock.gif" alt="The Rock" style="width: 100%; max-width: 300px; border-radius: 10px;">';
     mediaContainer.classList.remove("hidden");
     mediaContainer.style.top = "20%"; // Move GIF slightly lower (was 10%)
 
@@ -91,7 +91,7 @@ yesButton.addEventListener("click", () => {
 
     // Show AI Baby GIF
     mediaContainer.innerHTML = `
-        <img src="/images/ai-baby.gif" alt="AI Baby" style="width: 100%; max-width: 800px; border-radius: 10px;">
+        <img src="assets/images/ai-baby.gif" alt="AI Baby" style="width: 100%; max-width: 800px; border-radius: 10px;">
         <div style="
             color: white; 
             margin-top: 20px; 
@@ -155,7 +155,7 @@ function drawText() {
     if (frameNumber > 500 && frameNumber < 750) {
         mediaContainer.classList.remove("hidden");
         if (mediaContainer.innerHTML === '') {
-            mediaContainer.innerHTML = '<img src="/images/hoo-lee-sheet.gif" alt="Wow" style="width: 100%; max-width: 300px; border-radius: 10px;">';
+            mediaContainer.innerHTML = '<img src="assets/images/hoo-lee-sheet.gif" alt="Wow" style="width: 100%; max-width: 300px; border-radius: 10px;">';
             mediaContainer.style.position = "absolute";
             mediaContainer.style.top = "20%";
             mediaContainer.style.left = "50%";
@@ -366,4 +366,5 @@ window.addEventListener("resize", function () {
 });
 
 window.requestAnimationFrame(draw);
+
 
