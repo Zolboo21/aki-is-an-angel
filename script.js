@@ -61,7 +61,7 @@ noButton.addEventListener("click", () => {
     boomSound.play();
 
     // Show The Rock GIF
-    mediaContainer.innerHTML = '<img src="assets/images/the-rock.gif" alt="The Rock" style="width: 100%; max-width: 300px; border-radius: 10px;">';
+    mediaContainer.innerHTML = '<img src="public/images/the-rock.gif" alt="The Rock" style="width: 100%; max-width: 300px; border-radius: 10px;">';
     mediaContainer.classList.remove("hidden");
     mediaContainer.style.top = "20%"; // Move GIF slightly lower (was 10%)
 
@@ -74,7 +74,7 @@ noButton.addEventListener("click", () => {
     feedback.style.color = "white";
     feedback.style.marginTop = "10px";
     feedback.style.fontSize = "20px";
-    feedback.style.fontFamily = "'Roboto', sans-serif";
+    feedback.style.fontFamily = "'Comic Sans MS', cursive, sans-serif";
     mediaContainer.appendChild(feedback);
 });
 
@@ -85,23 +85,20 @@ yesButton.addEventListener("click", () => {
     // Hide everything else
     canvas.style.display = "none";
     responseButtons.style.display = "none";
-    // Also force hide the individual buttons just in case
-    yesButton.style.display = "none";
-    noButton.style.display = "none";
     mediaContainer.innerHTML = ''; // Clear previous GIF
     mediaContainer.classList.remove("hidden");
     mediaContainer.style.top = "50%"; // Reset position for Yes screen
 
     // Show AI Baby GIF
     mediaContainer.innerHTML = `
-        <img src="assets/images/ai-baby.gif" alt="AI Baby" style="width: 100%; max-width: 800px; border-radius: 10px;">
+        <img src="public/images/ai-baby.gif" alt="AI Baby" style="width: 100%; max-width: 800px; border-radius: 10px;">
         <div style="
             color: white; 
             margin-top: 20px; 
             font-size: 30px; 
-            font-family: 'Roboto', sans-serif;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
             text-align: center;
-        ">Saturday is officially written in the stars. See you then!</div>
+        ">За тэгвэл буцаж ирэхээр чинь уулзаад чанга тэвэрнээ.</div>
     `;
 
     // Center the container nicely for the final screen
@@ -123,7 +120,7 @@ function drawText() {
     var fontSize = Math.min(30, window.innerWidth / 24); // Adjust font size based on screen width
     var lineHeight = 8;
 
-    context.font = fontSize + "px 'Roboto', sans-serif";
+    context.font = fontSize + "px Comic Sans MS";
     context.textAlign = "center";
 
     // glow effect
@@ -134,12 +131,20 @@ function drawText() {
 
     if (frameNumber < 250) {
         context.fillStyle = `rgba(45, 45, 255, ${opacity})`;
-        context.fillText("I find myself struck by the astronomical odds...", canvas.width / 2, canvas.height / 2);
+        if (window.innerWidth < 1000) {
+            drawTextWithLineBreaks(["Аки, миний ааш муутай гүнж,", "HR-аар орж ирсэн тэр өдөр л би.."], canvas.width / 2, canvas.height / 2, fontSize, lineHeight);
+        } else {
+            context.fillText("Аки, миний ааш муутай гүнж, HR-аар орж ирсэн тэр өдөр л би..", canvas.width / 2, canvas.height / 2);
+        }
         opacity = opacity + 0.01;
     }
     if (frameNumber >= 250 && frameNumber < 500) {
         context.fillStyle = `rgba(45, 45, 255, ${opacity})`;
-        context.fillText("I find myself struck by the astronomical odds...", canvas.width / 2, canvas.height / 2);
+        if (window.innerWidth < 1000) {
+            drawTextWithLineBreaks(["Аки, миний ааш муутай гүнж,", "HR-аар орж ирсэн тэр өдөр л би.."], canvas.width / 2, canvas.height / 2, fontSize, lineHeight);
+        } else {
+            context.fillText("Аки, миний ааш муутай гүнж, HR-аар орж ирсэн тэр өдөр л би..", canvas.width / 2, canvas.height / 2);
+        }
         opacity = opacity - 0.01;
     }
 
@@ -216,97 +221,103 @@ function drawText() {
     if (frameNumber == 2000) opacity = 0;
     if (frameNumber > 2000 && frameNumber < 2250) {
         context.fillStyle = `rgba(45, 45, 255, ${opacity})`;
-
-        if (window.innerWidth < 600) {
-            drawTextWithLineBreaks(["There is still a lifetime of things", "I want to uncover about you,"], canvas.width / 2, canvas.height / 2, fontSize, lineHeight);
+        if (window.innerWidth < 1000) {
+            drawTextWithLineBreaks(["Бас миний хоолыг дандаа", "10-аас 9 гэж үнэлнэ…"], canvas.width / 2, canvas.height / 2, fontSize, lineHeight);
         } else {
-            context.fillText("There is still a lifetime of things I want to uncover about you,", canvas.width / 2, canvas.height / 2);
+            context.fillText("Бас миний хоолыг дандаа 10-аас 9 гэж үнэлнэ…", canvas.width / 2, canvas.height / 2);
         }
         opacity = opacity + 0.01;
     }
     if (frameNumber >= 2250 && frameNumber < 2500) {
         context.fillStyle = `rgba(45, 45, 255, ${opacity})`;
-
-        if (window.innerWidth < 600) {
-            drawTextWithLineBreaks(["There is still a lifetime of things", "I want to uncover about you,"], canvas.width / 2, canvas.height / 2, fontSize, lineHeight);
+        if (window.innerWidth < 1000) {
+            drawTextWithLineBreaks(["Бас миний хоолыг дандаа", "10-аас 9 гэж үнэлнэ…"], canvas.width / 2, canvas.height / 2, fontSize, lineHeight);
         } else {
-            context.fillText("There is still a lifetime of things I want to uncover about you,", canvas.width / 2, canvas.height / 2);
+            context.fillText("Бас миний хоолыг дандаа 10-аас 9 гэж үнэлнэ…", canvas.width / 2, canvas.height / 2);
         }
         opacity = opacity - 0.01;
     }
 
-    if (frameNumber == 2500) {
-        opacity = 0;
-    }
+    // Sequence 4: 2500-3000
+    if (frameNumber == 2500) opacity = 0;
     if (frameNumber > 2500 && frameNumber < 2750) {
         context.fillStyle = `rgba(45, 45, 255, ${opacity})`;
-
-        if (window.innerWidth < 600) {
-            drawTextWithLineBreaks(["but even the brief glimpse I’ve had", "so far has already filled", "my world completely."], canvas.width / 2, canvas.height / 2, fontSize, lineHeight);
+        if (window.innerWidth < 1000) {
+            drawTextWithLineBreaks(["тэгэхэд нь би “за яахав,", "10 нь өөр дээр чинь байгаа”", "гэж боддог шүү 😌"], canvas.width / 2, canvas.height / 2, fontSize, lineHeight);
         } else {
-            context.fillText("but even the brief glimpse I’ve had so far has already filled my world completely.", canvas.width / 2, canvas.height / 2);
+            context.fillText("тэгэхэд нь би “за яахав, 10 нь өөр дээр чинь байгаа” гэж боддог шүү 😌", canvas.width / 2, canvas.height / 2);
         }
-
         opacity = opacity + 0.01;
     }
     if (frameNumber >= 2750 && frameNumber < 3000) {
         context.fillStyle = `rgba(45, 45, 255, ${opacity})`;
-
-        if (window.innerWidth < 600) {
-            drawTextWithLineBreaks(["but even the brief glimpse I’ve had", "so far has already filled", "my world completely."], canvas.width / 2, canvas.height / 2, fontSize, lineHeight);
+        if (window.innerWidth < 1000) {
+            drawTextWithLineBreaks(["тэгэхэд нь би “за яахав,", "10 нь өөр дээр чинь байгаа”", "гэж боддог шүү 😌"], canvas.width / 2, canvas.height / 2, fontSize, lineHeight);
         } else {
-            context.fillText("but even the brief glimpse I’ve had so far has already filled my world completely.", canvas.width / 2, canvas.height / 2);
+            context.fillText("тэгэхэд нь би “за яахав, 10 нь өөр дээр чинь байгаа” гэж боддог шүү 😌", canvas.width / 2, canvas.height / 2);
         }
-
         opacity = opacity - 0.01;
     }
 
-    if (frameNumber == 3000) {
-        opacity = 0;
-    }
+    // Sequence 5: 3000-3500
+    if (frameNumber == 3000) opacity = 0;
     if (frameNumber > 3000 && frameNumber < 3250) {
         context.fillStyle = `rgba(45, 45, 255, ${opacity})`;
-
-        if (window.innerWidth < 600) {
-            drawTextWithLineBreaks(["I like you a lot, Jia. ", "Probably more than I", "want to admit just yet."], canvas.width / 2, canvas.height / 2, fontSize, lineHeight);
+        if (window.innerWidth < 1000) {
+            drawTextWithLineBreaks(["Энэ Валентинаар хамт байж чадахгүй нь харамсалтай.", "Төсөв, ажил гээд баахан юм давхцаад…"], canvas.width / 2, canvas.height / 2, fontSize, lineHeight);
         } else {
-            context.fillText("I like you a lot, Jia. Probably more than I want to admit just yet.", canvas.width / 2, canvas.height / 2);
+            context.fillText("Энэ Валентинаар хамт байж чадахгүй нь харамсалтай. Төсөв, ажил гээд баахан юм давхцаад…", canvas.width / 2, canvas.height / 2);
         }
-
         opacity = opacity + 0.01;
     }
     if (frameNumber >= 3250 && frameNumber < 3500) {
         context.fillStyle = `rgba(45, 45, 255, ${opacity})`;
-
-        if (window.innerWidth < 600) {
-            drawTextWithLineBreaks(["I like you a lot, Jia. ", "Probably more than I", "want to admit just yet."], canvas.width / 2, canvas.height / 2, fontSize, lineHeight);
+        if (window.innerWidth < 1000) {
+            drawTextWithLineBreaks(["Энэ Валентинаар хамт байж чадахгүй нь харамсалтай.", "Төсөв, ажил гээд баахан юм давхцаад…"], canvas.width / 2, canvas.height / 2, fontSize, lineHeight);
         } else {
-            context.fillText("I like you a lot, Jia. Probably more than I want to admit just yet.", canvas.width / 2, canvas.height / 2);
+            context.fillText("Энэ Валентинаар хамт байж чадахгүй нь харамсалтай. Төсөв, ажил гээд баахан юм давхцаад…", canvas.width / 2, canvas.height / 2);
         }
-
         opacity = opacity - 0.01;
     }
 
-    if (frameNumber == 3500) {
-        opacity = 0;
-    }
-    if (frameNumber > 3500 && frameNumber < 4000) {
+    // Sequence 6: 3500-4000
+    if (frameNumber == 3500) opacity = 0;
+    if (frameNumber > 3500 && frameNumber < 3750) {
         context.fillStyle = `rgba(45, 45, 255, ${opacity})`;
-
-        if (window.innerWidth < 600) {
-            drawTextWithLineBreaks(["I’m really happy", "that our orbits happened to overlap."], canvas.width / 2, canvas.height / 2, fontSize, lineHeight);
+        if (window.innerWidth < 1000) {
+            drawTextWithLineBreaks(["гэхдээ миний зүрх чинь чамтай.", "Боракайг хамт үзнэ. Дараа нь Франц ч явна."], canvas.width / 2, canvas.height / 2, fontSize, lineHeight);
         } else {
-            context.fillText("I’m really happy that our orbits happened to overlap.", canvas.width / 2, canvas.height / 2);
+            context.fillText("гэхдээ миний зүрх чинь чамтай. Боракайг хамт үзнэ. Дараа нь Франц ч явна.", canvas.width / 2, canvas.height / 2);
         }
         opacity = opacity + 0.01;
     }
-    if (frameNumber >= 4000 && frameNumber < 4500) {
+    if (frameNumber >= 3750 && frameNumber < 4000) {
         context.fillStyle = `rgba(45, 45, 255, ${opacity})`;
-
-        if (window.innerWidth < 600) {
-            drawTextWithLineBreaks(["I’m really happy", "that our orbits happened to overlap."], canvas.width / 2, canvas.height / 2, fontSize, lineHeight);
+        if (window.innerWidth < 1000) {
+            drawTextWithLineBreaks(["гэхдээ миний зүрх чинь чамтай.", "Боракайг хамт үзнэ. Дараа нь Франц ч явна."], canvas.width / 2, canvas.height / 2, fontSize, lineHeight);
         } else {
-            context.fillText("I’m really happy that our orbits happened to overlap.", canvas.width / 2, canvas.height / 2);
+            context.fillText("гэхдээ миний зүрх чинь чамтай. Боракайг хамт үзнэ. Дараа нь Франц ч явна.", canvas.width / 2, canvas.height / 2);
+        }
+        opacity = opacity - 0.01;
+    }
+
+    // Sequence 7: 4000-4500
+    if (frameNumber == 4000) opacity = 0;
+    if (frameNumber > 4000 && frameNumber < 4250) {
+        context.fillStyle = `rgba(45, 45, 255, ${opacity})`;
+        if (window.innerWidth < 1000) {
+            drawTextWithLineBreaks(["Чиний мөрөөдлүүдийг би аажмаар", "ч гэсэн заавал биелүүлнэ."], canvas.width / 2, canvas.height / 2, fontSize, lineHeight);
+        } else {
+            context.fillText("Чиний мөрөөдлүүдийг би аажмаар ч гэсэн заавал биелүүлнэ.", canvas.width / 2, canvas.height / 2);
+        }
+        opacity = opacity + 0.01;
+    }
+    if (frameNumber >= 4250 && frameNumber < 4500) {
+        context.fillStyle = `rgba(45, 45, 255, ${opacity})`;
+        if (window.innerWidth < 1000) {
+            drawTextWithLineBreaks(["Чиний мөрөөдлүүдийг би аажмаар", "ч гэсэн заавал биелүүлнэ."], canvas.width / 2, canvas.height / 2, fontSize, lineHeight);
+        } else {
+            context.fillText("Чиний мөрөөдлүүдийг би аажмаар ч гэсэн заавал биелүүлнэ.", canvas.width / 2, canvas.height / 2);
         }
         opacity = opacity - 0.01;
     }
